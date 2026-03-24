@@ -4,7 +4,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 let mongoose = require('mongoose')
-require('./utils/env').loadEnv();
+require('dotenv').config({ quiet: true });
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');

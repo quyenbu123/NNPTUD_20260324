@@ -1,26 +1,17 @@
 const https = require("https");
 const nodemailer = require("nodemailer");
-const { loadEnv, getEnvValue } = require("./env");
-
-loadEnv();
+require("dotenv").config({ quiet: true });
 
 function getMailtrapConfig() {
     return {
-        token: getEnvValue("MAILTRAP_TOKEN") || getEnvValue("tokenmailtrap"),
-        inboxId: getEnvValue("MAILTRAP_INBOX_ID") || getEnvValue("mailtrapInboxId"),
-        fromEmail:
-            getEnvValue("MAIL_FROM_EMAIL") ||
-            getEnvValue("frommailtrap") ||
-            getEnvValue("MAILTRAP_FROM_EMAIL") ||
-            "admin@example.com",
-        fromName: getEnvValue("MAIL_FROM_NAME") || "NNPTUD",
-        smtpHost: getEnvValue("MAILTRAP_SMTP_HOST") || getEnvValue("hostmailtrap"),
-        smtpPort: Number(getEnvValue("MAILTRAP_SMTP_PORT") || getEnvValue("portmailtrap") || 2525),
-        smtpUser:
-            getEnvValue("MAILTRAP_SMTP_USER") ||
-            getEnvValue("Username") ||
-            getEnvValue("usernamemailtrap"),
-        smtpPass: getEnvValue("MAILTRAP_SMTP_PASS") || getEnvValue("passwordmailtrap")
+        token: process.env.MAILTRAP_TOKEN,
+        inboxId: process.env.MAILTRAP_INBOX_ID,
+        fromEmail: process.env.MAIL_FROM_EMAIL || "admin@example.com",
+        fromName: process.env.MAIL_FROM_NAME || "NNPTUD",
+        smtpHost: process.env.MAILTRAP_SMTP_HOST,
+        smtpPort: Number(process.env.MAILTRAP_SMTP_PORT || 2525),
+        smtpUser: process.env.MAILTRAP_SMTP_USER,
+        smtpPass: process.env.MAILTRAP_SMTP_PASS
     };
 }
 
