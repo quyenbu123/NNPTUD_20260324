@@ -38,7 +38,8 @@ module.exports = {
             minSymbols: 1,
             minUppercase: 1
         }).withMessage("password phai co it nhat 8 ki tu trong do co it nhat 1 ki tu chu hoa, 1 ki tu chu thuong,1 ki tu so va 1 ki tu dac biet"),
-    ],ChangePasswordValidator: [
+    ],
+    ChangePasswordValidator: [
         body('oldpassword').notEmpty().withMessage("email khong duoc de trong"),
         body('newpassword').notEmpty().withMessage("password khong duoc de trong").bail().isStrongPassword({
             minLength: 8,
@@ -47,6 +48,14 @@ module.exports = {
             minSymbols: 1,
             minUppercase: 1
         }).withMessage("password phai co it nhat 8 ki tu trong do co it nhat 1 ki tu chu hoa, 1 ki tu chu thuong,1 ki tu so va 1 ki tu dac biet"),
+    ],
+    SendMessageValidator: [
+        body('to').notEmpty().withMessage("to khong duoc de trong").bail().isMongoId().withMessage("to phai la userID"),
+        body('messageContent').notEmpty().withMessage("messageContent khong duoc de trong").bail().isObject().withMessage("messageContent phai la object"),
+        body('messageContent.type').notEmpty().withMessage("type khong duoc de trong").bail().isIn(['file', 'text']).withMessage("type chi duoc la file hoac text"),
+        body('messageContent.text').custom(function (value) {
+            return typeof value === "string" && value.trim().length > 0;
+        }).withMessage("text khong duoc de trong"),
     ],
     ModifyAnUserValidator: [
         body('email').isEmpty().withMessage("email khong duoc thay doi"),

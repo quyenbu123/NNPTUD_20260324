@@ -29,6 +29,7 @@ app.use('/api/v1/roles', require('./routes/roles'));
 app.use('/api/v1/auth', require('./routes/auth'));
 app.use('/api/v1/carts', require('./routes/carts'));
 app.use('/api/v1/upload', require('./routes/upload'));
+app.use('/api/v1/messages', require('./routes/messages'));
 mongoose.connect('mongodb+srv://caodangquyenpt12345_db_user:gUeNGseiPdorYMC6@cluster0.fzczksr.mongodb.net/?appName=Cluster0');
 mongoose.connection.on('connected',()=>{
   console.log("connected");
